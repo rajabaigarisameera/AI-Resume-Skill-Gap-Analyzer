@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: resume-analyzer-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: resume_analyzer
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/scripts/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - ./database/scripts/sample-data.sql:/docker-entrypoint-initdb.d/sample-data.sql
+    networks:
+      - resume-analyzer-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: resume-analyzer-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/resume_analyzer
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      NLP_SERVICE_URL: http://nlp-service:5000
+    depends_on:
+      - mysql
+      - nlp-service
+    networks:
+      - resume-analyzer-network
+
+  nlp-service:
+    build:
+      context: ./nlp-service
+      dockerfile: Dockerfile
+    container_name: resume-analyzer-nlp
+    ports:
+      - "5000:5000"
+    networks:
+      - resume-analyzer-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: resume-analyzer-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - resume-analyzer-network
+
+volumes:
+  mysql-data:
+
+networks:
+  resume-analyzer-network:
+    driver: bridge

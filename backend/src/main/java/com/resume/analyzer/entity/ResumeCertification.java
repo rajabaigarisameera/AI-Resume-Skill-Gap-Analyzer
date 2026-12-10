@@ -1,0 +1,38 @@
+package com.resume.analyzer.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "resume_certifications")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class ResumeCertification {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "resume_id", nullable = false)
+    private Resume resume;
+
+    @Column(nullable = false)
+    private String certificationName;
+    private String issuingOrganization;
+    private LocalDate issueDate;
+    private LocalDate expirationDate;
+    private String credentialId;
+    private String credentialUrl;
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+}

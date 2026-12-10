@@ -1,0 +1,47 @@
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+**/target/
+*.class
+
+# Frontend build files
+**/dist/
+**/build/
+coverage/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Personal uploaded resumes and certificates
+backend/uploads/
+uploads/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
